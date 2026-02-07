@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pallavi ❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yesBtn {
+    background: white;
+    color: #ff4d6d;
+}
+
+.noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: absolute;
+}
+
+/* Love note box */
+.note {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    margin: auto;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 2s ease-in-out;
+}
+
+.heart {
+    position: absolute;
+    color: white;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div id="screen1" class="screen active">
+    <h1>Hi Pallavi ❤️</h1>
+    <p>My dear Pallu...</p>
+    <p>I made something special for you.</p>
+    <button onclick="nextScreen()">Click Here</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen2" class="screen">
+    <h1>Pallavi ❤️</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <button class="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+    <button class="noBtn" id="noBtn">No 😅</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen3" class="screen">
+    <h1>Yayyyy ❤️</h1>
+
+    <div class="note">
+        <h2>My Love Note For You 💌</h2>
+        <p>
+        You are my biggest achievement in my whole life.  
+        I am here to love you the way you want, not for days but for eternities.  
+        I am going to love you Pallu ❤️
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+function nextScreen(){
+    document.getElementById("screen1").classList.remove("active");
+    document.getElementById("screen2").classList.add("active");
+}
+
+function yesClicked(){
+    document.getElementById("screen2").classList.remove("active");
+    document.getElementById("screen3").classList.add("active");
+}
+
+/* Moving NO button */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Floating hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random()*20+15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
